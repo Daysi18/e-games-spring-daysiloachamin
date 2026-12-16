@@ -28,7 +28,12 @@
 
         <table class="table table-striped table-bordered">
             <tr class="table-dark">
-                <th>Id</th><th>Nombre</th><th>Edad</th><th>Equipo (texto)</th><th>Acciones</th>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Equipo (texto)</th>
+                <th>Perfil</th>
+                <th>Acciones</th>
             </tr>
 
             <!-- Una fila por cada registro de la lista -->
@@ -36,7 +41,8 @@
                 <td th:text="${jugador.id}">1</td>
                 <td th:text="${jugador.nombre}">Nombre</td>
                 <td th:text="${jugador.edad}">Edad</td>
-                <td th:text="${jugador.nombreEquipo}">Equipo (texto)</td>
+                <td th:text="${jugador.equipo != null ? jugador.equipo.nombre : 'Sin equipo'}">Equipo</td>
+                <td th:text="${jugador.perfil != null ? jugador.perfil.nickname : 'Sin perfil'}">Perfil</td>
                 <td>
                     <a class="btn btn-warning btn-sm" th:href="@{/jugadores/editar/{id}(id=${jugador.id})}">Editar</a>
 

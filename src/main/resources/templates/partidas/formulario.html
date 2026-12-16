@@ -40,7 +40,41 @@
                 <label class="form-label">Resultado</label>
                 <input type="text" class="form-control" th:field="*{resultado}" required>
             </div>
+            <div class="mb-3">
+                <label class="form-label">Torneo</label>
+                <select name="torneoId" class="form-select" required>
+                    <option value="">-- Seleccione torneo --</option>
+                    <option th:each="torneo : ${torneos}"
+                            th:value="${torneo.id}"
+                            th:text="${torneo.nombre}"
+                            th:selected="${partida.torneo != null and partida.torneo.id == torneo.id}">
+                    </option>
+                </select>
+            </div>
 
+            <div class="mb-3">
+                <label class="form-label">Equipo local</label>
+                <select name="equipoLocalId" class="form-select" required>
+                    <option value="">-- Seleccione equipo local --</option>
+                    <option th:each="equipo : ${equipos}"
+                            th:value="${equipo.id}"
+                            th:text="${equipo.nombre}"
+                            th:selected="${partida.equipoLocal != null and partida.equipoLocal.id == equipo.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Equipo visitante</label>
+                <select name="equipoVisitanteId" class="form-select" required>
+                    <option value="">-- Seleccione equipo visitante --</option>
+                    <option th:each="equipo : ${equipos}"
+                            th:value="${equipo.id}"
+                            th:text="${equipo.nombre}"
+                            th:selected="${partida.equipoVisitante != null and partida.equipoVisitante.id == equipo.id}">
+                    </option>
+                </select>
+            </div>
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a class="btn btn-secondary" th:href="@{/partidas}">Cancelar</a>
         </form>

@@ -13,6 +13,8 @@ public class Equipo {
     private String nombre;
     private String pais;
 
-    // PASO 2: ver la lista de jugadores desde el equipo (las dos partes)
-    // ACTIVIDAD: cada equipo tiene un entrenador (uno a uno)
+    // ACTIVIDAD 1: cada equipo tiene un entrenador (uno a uno)
+    @OneToOne
+    @JoinColumn(name = "entrenador_id")
+    private Entrenador entrenador;
 }

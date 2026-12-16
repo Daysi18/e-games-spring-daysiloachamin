@@ -28,14 +28,17 @@
 
         <table class="table table-striped table-bordered">
             <tr class="table-dark">
-                <th>Id</th><th>Fase</th><th>Resultado</th><th>Acciones</th>
+                <th>Id</th><th>Fase</th><th>Resultado</th>
+                <th>Torneo</th><th>Local</th><th>Visitante</th><th>Acciones</th>
             </tr>
 
-            <!-- Una fila por cada registro de la lista -->
             <tr th:each="partida : ${partidas}">
                 <td th:text="${partida.id}">1</td>
                 <td th:text="${partida.fase}">Fase</td>
                 <td th:text="${partida.resultado}">Resultado</td>
+                <td th:text="${partida.torneo != null ? partida.torneo.nombre : '-'}">Torneo</td>
+                <td th:text="${partida.equipoLocal != null ? partida.equipoLocal.nombre : '-'}">Local</td>
+                <td th:text="${partida.equipoVisitante != null ? partida.equipoVisitante.nombre : '-'}">Visitante</td>
                 <td>
                     <a class="btn btn-warning btn-sm" th:href="@{/partidas/editar/{id}(id=${partida.id})}">Editar</a>
 

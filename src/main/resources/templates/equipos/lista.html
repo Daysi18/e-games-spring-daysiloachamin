@@ -28,14 +28,14 @@
 
         <table class="table table-striped table-bordered">
             <tr class="table-dark">
-                <th>Id</th><th>Nombre</th><th>País</th><th>Acciones</th>
+                <th>Id</th><th>Nombre</th><th>País</th><th>Entrenador</th><th>Acciones</th>
             </tr>
 
-            <!-- Una fila por cada registro de la lista -->
             <tr th:each="equipo : ${equipos}">
                 <td th:text="${equipo.id}">1</td>
                 <td th:text="${equipo.nombre}">Nombre</td>
                 <td th:text="${equipo.pais}">País</td>
+                <td th:text="${equipo.entrenador != null ? equipo.entrenador.nombre : 'Sin entrenador'}">Entrenador</td>
                 <td>
                     <a class="btn btn-warning btn-sm" th:href="@{/equipos/editar/{id}(id=${equipo.id})}">Editar</a>
 

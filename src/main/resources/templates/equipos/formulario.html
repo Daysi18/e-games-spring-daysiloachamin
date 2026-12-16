@@ -40,7 +40,17 @@
                 <label class="form-label">País</label>
                 <input type="text" class="form-control" th:field="*{pais}" required>
             </div>
-
+            <div class="mb-3">
+                <label class="form-label">Entrenador</label>
+                <select name="entrenadorId" class="form-select">
+                    <option value="">-- Sin entrenador --</option>
+                    <option th:each="entrenador : ${entrenadores}"
+                            th:value="${entrenador.id}"
+                            th:text="${entrenador.nombre}"
+                            th:selected="${equipo.entrenador != null and equipo.entrenador.id == entrenador.id}">
+                    </option>
+                </select>
+            </div>
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a class="btn btn-secondary" th:href="@{/equipos}">Cancelar</a>
         </form>

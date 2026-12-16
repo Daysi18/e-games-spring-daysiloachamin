@@ -40,4 +40,13 @@ public class EquipoService {
             return false;
         }
     }
+
+
+    // ACTIVIDAD 1: verificar si el entrenador ya está asignado a OTRO equipo
+    public boolean entrenadorOcupado(int entrenadorId, int equipoId) {
+        return equipoRepository.existsByEntrenadorIdAndIdNot(entrenadorId, equipoId);
+    }
 }
+
+
+
